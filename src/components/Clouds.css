@@ -1,0 +1,292 @@
+.clouds-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  width: 100px;
+  height: 30px;
+  opacity: 0.7;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cloud:hover {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
+/* 클릭 시 흔들리는 애니메이션 */
+.cloud-shake {
+  animation: shake 0.6s ease-in-out !important;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px) rotate(5deg);
+  }
+}
+
+/* Creating fluffy cloud shape using pseudo-elements */
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+/* Main cloud body - center large circle */
+.cloud::before {
+  width: 50px;
+  height: 50px;
+  top: -20px;
+  left: 25px;
+  box-shadow:
+    /* Left puff */
+    -25px 10px 0 10px white,
+    /* Right puff */
+    30px 10px 0 15px white,
+    /* Top left puff */
+    -10px -5px 0 7px white,
+    /* Top right puff */
+    20px -7px 0 10px white,
+    /* Bottom smoothing */
+    10px 17px 0 17px white,
+    /* Extra puffs for fluffiness */
+    -5px 15px 0 12px white,
+    40px 5px 0 10px white;
+}
+
+/* Additional fluffy details */
+.cloud::after {
+  width: 30px;
+  height: 30px;
+  top: 0;
+  left: 50px;
+}
+
+/* Natural floating animations - 각 구름이 자유롭게 떠다님 */
+
+/* Float 1 - 오른쪽 위로 올라갔다가 왼쪽 아래로 */
+.cloud-float1 {
+  animation: float1 ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(15vw, -12vh);
+  }
+  66% {
+    transform: translate(-10vw, 18vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 2 - 왼쪽으로 가면서 위아래로 물결 */
+.cloud-float2 {
+  animation: float2 ease-in-out infinite;
+}
+
+@keyframes float2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-12vw, -15vh);
+  }
+  50% {
+    transform: translate(-20vw, 5vh);
+  }
+  75% {
+    transform: translate(-8vw, 20vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 3 - 대각선 지그재그 */
+.cloud-float3 {
+  animation: float3 ease-in-out infinite;
+}
+
+@keyframes float3 {
+  0% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(18vw, -20vh);
+  }
+  80% {
+    transform: translate(8vw, 25vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 4 - 오른쪽 큰 원 */
+.cloud-float4 {
+  animation: float4 ease-in-out infinite;
+}
+
+@keyframes float4 {
+  0% {
+    transform: translate(0, 0);
+  }
+  30% {
+    transform: translate(25vw, -10vh);
+  }
+  60% {
+    transform: translate(20vw, 15vh);
+  }
+  85% {
+    transform: translate(5vw, 22vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 5 - 왼쪽 아래로 느리게 */
+.cloud-float5 {
+  animation: float5 ease-in-out infinite;
+}
+
+@keyframes float5 {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-15vw, 25vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 6 - 상하 부드러운 파동 */
+.cloud-float6 {
+  animation: float6 ease-in-out infinite;
+}
+
+@keyframes float6 {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-8vw, -18vh);
+  }
+  66% {
+    transform: translate(10vw, -8vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 7 - 넓은 S자 곡선 */
+.cloud-float7 {
+  animation: float7 ease-in-out infinite;
+}
+
+@keyframes float7 {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(12vw, -22vh);
+  }
+  50% {
+    transform: translate(-5vw, -15vh);
+  }
+  75% {
+    transform: translate(-15vw, 10vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 8 - 작은 나선형 */
+.cloud-float8 {
+  animation: float8 ease-in-out infinite;
+}
+
+@keyframes float8 {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(8vw, -12vh);
+  }
+  40% {
+    transform: translate(15vw, -5vh);
+  }
+  60% {
+    transform: translate(12vw, 8vh);
+  }
+  80% {
+    transform: translate(4vw, 15vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 9 - 대각선 왕복 */
+.cloud-float9 {
+  animation: float9 ease-in-out infinite;
+}
+
+@keyframes float9 {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-22vw, 28vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Float 10 - 역 U자 곡선 */
+.cloud-float10 {
+  animation: float10 ease-in-out infinite;
+}
+
+@keyframes float10 {
+  0% {
+    transform: translate(0, 0);
+  }
+  35% {
+    transform: translate(10vw, -25vh);
+  }
+  70% {
+    transform: translate(20vw, -12vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}

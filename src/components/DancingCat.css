@@ -1,0 +1,395 @@
+.dancing-cat-container {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+
+/* 왼쪽 귀 */
+.dancing-cat-container::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 60px solid rgba(255, 255, 255, 0.85);
+  filter: drop-shadow(0 -2px 5px rgba(0, 0, 0, 0.1));
+}
+
+/* 오른쪽 귀 */
+.dancing-cat-container::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: 20px;
+  width: 0;
+  height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 60px solid rgba(255, 255, 255, 0.85);
+  filter: drop-shadow(0 -2px 5px rgba(0, 0, 0, 0.1));
+}
+
+/* 왼쪽 귀 안쪽 작은 삼각형 */
+.cat-ear-left-inner {
+  position: absolute;
+  top: -40px;
+  left: 40px;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 40px solid #0077BE;
+  z-index: 1;
+}
+
+/* 오른쪽 귀 안쪽 작은 삼각형 */
+.cat-ear-right-inner {
+  position: absolute;
+  top: -40px;
+  right: 40px;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 40px solid #0077BE;
+  z-index: 1;
+}
+
+.title {
+  color: #0077BE;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+.cat-wrapper {
+  margin: 2rem auto;
+  display: inline-block;
+  perspective: 1000px;
+}
+
+.cat-image {
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* Jumping Animation */
+.cat-wrapper.jumping .cat-image {
+  animation: jumpUp var(--animation-speed, 0.8s) ease-in-out infinite;
+}
+
+@keyframes jumpUp {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  20% {
+    transform: translateY(0) scaleY(0.9);
+  }
+  50% {
+    transform: translateY(-60px) scaleY(1.1);
+  }
+  70% {
+    transform: translateY(-50px) scaleY(1);
+  }
+}
+
+/* Dancing Animation - Twist Dance */
+.cat-wrapper.dancing .cat-image {
+  animation: twist var(--animation-speed, 1.2s) ease-in-out infinite;
+}
+
+/* Twist dance - rotating hips and body like the classic twist dance */
+@keyframes twist {
+  0% {
+    transform: rotateZ(-25deg) rotateY(0deg) translateY(0);
+  }
+  15% {
+    transform: rotateZ(-20deg) rotateY(-15deg) translateY(-5px);
+  }
+  25% {
+    transform: rotateZ(0deg) rotateY(-20deg) translateY(-8px);
+  }
+  35% {
+    transform: rotateZ(20deg) rotateY(-15deg) translateY(-5px);
+  }
+  50% {
+    transform: rotateZ(25deg) rotateY(0deg) translateY(0);
+  }
+  65% {
+    transform: rotateZ(20deg) rotateY(15deg) translateY(-5px);
+  }
+  75% {
+    transform: rotateZ(0deg) rotateY(20deg) translateY(-8px);
+  }
+  85% {
+    transform: rotateZ(-20deg) rotateY(15deg) translateY(-5px);
+  }
+  100% {
+    transform: rotateZ(-25deg) rotateY(0deg) translateY(0);
+  }
+}
+
+.control-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(118, 75, 162, 0.6);
+}
+
+.control-button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(118, 75, 162, 0.4);
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.mode-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mode-button {
+  background: #D4F1F9;
+  color: #0077BE;
+  border: 2px solid #B3E5FC;
+  padding: 0.64rem 1.6rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.mode-button:hover {
+  background: #B3E5FC;
+  border-color: #81D4FA;
+  transform: translateY(-2px);
+}
+
+.mode-button.active {
+  background: #0077BE;
+  color: white;
+  border-color: #0077BE;
+  box-shadow: 0 5px 15px rgba(0, 119, 190, 0.4);
+}
+
+.mode-button:active {
+  transform: translateY(0);
+}
+
+.speed-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.speed-control label {
+  font-size: 0.7rem;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.speed-slider {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #D4F1F9, #0077BE);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0077BE;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.speed-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.speed-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0077BE;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.speed-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+.speed-value {
+  font-size: 0.7rem;
+  color: #0077BE;
+  font-weight: bold;
+}
+
+.keyboard-hint {
+  margin-top: 1.5rem;
+  color: #666;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Animation when paused */
+.cat-wrapper:not(.dancing):not(.jumping) .cat-image {
+  animation: none;
+  transition: transform 0.3s ease;
+}
+
+/* Responsive Design */
+
+/* Mobile devices (portrait) */
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    padding: 1.5rem;
+    max-width: 95%;
+  }
+
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cat-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .control-button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+/* Tablets (portrait) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .dancing-cat-container {
+    padding: 1.8rem;
+    max-width: 450px;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .cat-image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .control-button {
+    padding: 0.9rem 2.2rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+  .dancing-cat-container {
+    max-width: 600px;
+    padding: 2.5rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .cat-image {
+    width: 250px;
+    height: 250px;
+  }
+
+  .control-button {
+    padding: 1.2rem 3rem;
+    font-size: 1.3rem;
+  }
+}
+
+/* Touch device optimization */
+@media (hover: none) and (pointer: coarse) {
+  .control-button {
+    padding: 1.2rem 2.8rem;
+    font-size: 1.3rem;
+  }
+
+  .control-button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Landscape orientation for mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dancing-cat-container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .cat-wrapper {
+    margin: 1rem auto;
+  }
+
+  .cat-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .control-button {
+    padding: 0.6rem 1.8rem;
+    font-size: 0.9rem;
+  }
+}
